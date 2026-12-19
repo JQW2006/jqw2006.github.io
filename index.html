@@ -8,7 +8,10 @@
   <title>Qiwei Jia</title>
   <link rel="icon" href="assets/ustc.jpg" type="image/jpeg">
   <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="cat/xixi.css">
   <script src="theme.js"></script>
+  <script defer src="cat/art.js"></script>
+  <script defer src="cat/xixi.js"></script>
 </head>
 <body id="about">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -66,6 +69,19 @@
       </div>
       <img class="portrait" width="920" height="920" src="assets/portrait.jpg" fetchpriority="high"
            alt="Qiwei Jia holding up a peace sign by the water at sunset">
+      <div id="xixi-play" role="group" aria-label="Play with Xixi" hidden>
+        <button id="xixi" type="button" aria-label="Pet Xixi" aria-describedby="xixi-help">
+          <canvas width="960" height="720" aria-hidden="true"></canvas>
+        </button>
+        <span id="xixi-help">Stroke Xixi, tap a paw, or rub the belly three times. Drag the yarn or feather around the page. Arrow keys move a toy. Escape calls Xixi home.</span>
+        <button type="button" id="xixi-audio" aria-label="Sound" aria-pressed="false" title="Sound">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z"/>
+            <path class="off" d="m16 10 5 5m0-5-5 5"/>
+            <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+          </svg>
+        </button>
+      </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-heading">
