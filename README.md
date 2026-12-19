@@ -2,7 +2,35 @@
 
 Personal homepage for Qiwei Jia, a computer science undergraduate at USTC.
 
-Open `index.html` in a browser to preview the site. It works offline without a build step. The HTML contains the profile, experience, award, project, and publication. Typography and layout live in `style.css`. The optional theme toggle in `theme.js` saves a preference in the browser.
+Open `index.html` in a browser to preview the site. It works offline without a build step. Typography and layout live in `style.css`. The optional theme toggle in `theme.js` saves a preference in the browser.
+
+## Blogs
+
+In `index.html`, paste one of the examples immediately below `<h2 id="blogs-heading">Blogs</h2>` so the newest post comes first. Replace the text and both forms of the date. The empty message disappears automatically.
+
+For a short note, use a paragraph.
+
+```html
+<article class="entry">
+  <p>Write your note here.</p>
+  <time class="period" datetime="2026-12-19">Dec 19, 2026</time>
+</article>
+```
+
+For a longer post, readers can open the title to read the full text on the homepage.
+
+```html
+<article class="entry">
+  <details>
+    <summary>Post title</summary>
+    <p>First paragraph.</p>
+    <p>Second paragraph.</p>
+  </details>
+  <time class="period" datetime="2026-12-19">Dec 19, 2026</time>
+</article>
+```
+
+Open the file locally to check the result. Changes pushed to `main` are public on GitHub Pages.
 
 ## Assets
 
