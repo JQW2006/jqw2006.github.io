@@ -1,0 +1,13 @@
+# Qiwei Jia
+
+Personal homepage for Qiwei Jia, a computer science undergraduate at USTC.
+
+Open `index.html` in a browser to preview the site. It works offline without a build step. The HTML contains the profile, award, and projects. Typography and layout live in `style.css`. The optional theme toggle in `theme.js` saves a preference in the browser.
+
+## Assets
+
+- The portrait is a cropped copy of a personal photo.
+- The [USTC emblem](https://sz.ustc.edu.cn/cn_mobile/wdxz_show/13.html) identifies the university affiliation.
+- Newsreader and DM Sans are bundled locally under the SIL Open Font License. The license files are in `assets/`.
+
+The repository root contains the complete static site. Publishing is disabled for this private draft.

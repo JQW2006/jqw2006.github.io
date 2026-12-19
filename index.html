@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Qiwei Jia studies computer science at the University of Science and Technology of China. Quantitative finance, competition results, and selected projects.">
+  <title>Qiwei Jia</title>
+  <link rel="icon" href="assets/ustc.jpg" type="image/jpeg">
+  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body id="about">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="external" viewBox="0 0 24 24">
+        <path d="M5.5 18.5l13-13M6.5 5.5h12v12"/>
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 .7A11.6 11.6 0 0 0 8.34 23.3c.58.11.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.77 2.73 1.26 3.4.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.45-2.3 1.19-3.12-.12-.3-.52-1.48.12-3.07 0 0 .98-.32 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.07.75.82 1.2 1.85 1.2 3.12 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#about" aria-label="Qiwei Jia, home">
+      <img width="36" height="36" src="assets/ustc.jpg" alt="">
+      Qiwei Jia
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#awards">Awards</a>
+      <a href="#projects">Projects</a>
+      <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20.5 14.1A9 9 0 0 1 9.9 3.5 8.9 8.9 0 1 0 20.5 14.1Z"/>
+        </svg>
+        <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div class="bio">
+        <p class="label">Undergraduate <span>/</span> Computer Science</p>
+        <h1 id="name">Qiwei Jia</h1>
+        <p class="school"><a href="https://www.ustc.edu.cn/">University of Science and Technology of China (USTC)</a></p>
+        <p class="interests">Quantitative finance and time series modeling.</p>
+        <div class="contact">
+          <a href="mailto:jqw@mail.ustc.edu.cn">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="2.4" y="4.5" width="19.2" height="15" rx="3.2"/>
+              <path d="m3 6.3 7.3 5.4a2.8 2.8 0 0 0 3.4 0L21 6.3"/>
+            </svg>
+            jqw@mail.ustc.edu.cn
+          </a>
+          <a href="https://github.com/JQW2006">
+            <svg class="icon" aria-hidden="true"><use href="#github"/></svg>
+            GitHub
+            <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+        </div>
+      </div>
+      <img class="portrait" width="920" height="920" src="assets/portrait.jpg" fetchpriority="high"
+           alt="Qiwei Jia holding up a peace sign by the water at sunset">
+    </section>
+
+    <section id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading"><span aria-hidden="true">01</span>Awards</h2>
+      <article class="entry">
+        <p class="label"><time datetime="2026">2026</time></p>
+        <div>
+          <h3>Quantitative Trading Research Competition</h3>
+          <p class="result">1st place on the private leaderboard</p>
+        </div>
+        <div class="resources">
+          <a href="https://jqw2006.github.io/qtrc-2026/" hreflang="zh">Report <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/JQW2006/qtrc-2026">Code <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading"><span aria-hidden="true">02</span>Selected projects</h2>
+      <article class="entry">
+        <p class="label">Quant finance</p>
+        <div>
+          <h3>Quant Interview Guide</h3>
+          <p>588 practice problems across six topics, with solutions in Chinese.</p>
+        </div>
+        <div class="resources">
+          <a href="https://jqw2006.github.io/quant-interview-guide/" hreflang="zh">Guide <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://github.com/JQW2006/quant-interview-guide">GitHub <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+      <article class="entry">
+        <p class="label">Medical imaging</p>
+        <div>
+          <h3>GemmaLung</h3>
+          <p>An interactive viewer for lung CT scans and 3D models.</p>
+        </div>
+        <div class="resources">
+          <a href="https://github.com/JQW2006/GemmaLung">GitHub <svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">
+    <small>© 2026 Qiwei Jia</small>
+    <a href="#about">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>
