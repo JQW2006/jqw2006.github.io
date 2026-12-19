@@ -1,4 +1,19 @@
 /* Xixi lives on the same document coordinates as the profile and its rules. */
+/* These grid items sit below the yarn, while text stays above it. */
+.portrait, .emblem { z-index: -2; }
+#xixi-thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--thread);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  opacity: .67;
+}
 #xixi-play {
   position: absolute;
   inset: 0 0 auto;
@@ -66,5 +81,5 @@
   .intro { padding-bottom: 46px; }
 }
 @media print {
-  #xixi-play { display: none; }
+  #xixi-play, #xixi-thread { display: none; }
 }

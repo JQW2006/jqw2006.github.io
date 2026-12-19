@@ -3,6 +3,7 @@
   const art = window.XixiArt;
   const page = document.getElementById('xixi-play');
   const pet = document.getElementById('xixi');
+  const thread = document.querySelector('#xixi-thread path');
   const c = pet.querySelector('canvas').getContext('2d');
   const sound = document.getElementById('xixi-audio');
   if (!art || !c) return;
@@ -106,6 +107,53 @@
   function place(el,x,bottom,w) {
     el.style.transform = 'translate3d('+round(x-w/2)+'px,'+round(bottom-(el === pet ? w/1.27 : w))+'px,0)';
   }
+
+  // The resting curve is drawn on a 562 × 54 strip. The last column is
+  // distance along a taut strand, so pulling it opens the little loop.
+  const strand = [
+    [76,12,.13], [85,54,.20], [199,35,.33],
+    [313,16,.46], [335,23,.53], [369,34,.60],
+    [398,44,.64], [435,5,.68], [402,9,.72],
+    [377,12,.76], [384,46,.80], [440,38,.84],
+    [496,30,.88], [505,20,.92], [542,36,.96],
+    [548,38.67,.973], [554.67,38.67,.987]
+  ];
+  let threadTop, threadScale, trailing;
+  function drawThread(dt) {
+    if (items[YARN].b.hidden) {
+      if (trailing) thread.removeAttribute('d');
+      trailing = null;
+      return;
+    }
+    // The idle toy is painted 5px below the center of its 42px button.
+    const active = tool?.type === YARN;
+    const x = round(active ? tool.x : rack.x);
+    const y = round(active ? tool.y : rack.y-16);
+    if (trailing?.x === x && trailing.y === y) return;
+    if (!trailing || reduced.matches) trailing = {x,y};
+
+    // Only the middle of the thread lags. Both ends follow their anchors
+    // exactly, including during a throw, a bat from Xixi and the return.
+    const follow = 1-Math.exp(-dt*13);
+    trailing.x = mix(trailing.x,x,follow);
+    trailing.y = mix(trailing.y,y,follow);
+    if (hypot(trailing.x-x,trailing.y-y)<.3) trailing = {x,y};
+    const length = hypot(x,y-threadTop);
+    const pull = clamp(hypot(x-rack.x,y-rack.y+16)/(rack.x*.52),0,1);
+    const tension = pull*pull*(3-2*pull);
+    const slack = max(0,rack.x-length);
+    const sag = tension*min(92,20+slack*.32)*min(1,rack.x/max(1,length));
+    const bendX = clamp(trailing.x-x,-70,70) + slack*.18;
+    const bendY = clamp(trailing.y-y,-60,60) + sag;
+    let d = 'M0 '+threadTop+' C';
+    for (const [px,py,u] of strand) {
+      const weight = 4*u*(1-u);
+      const cx = x*mix(px/562,u,tension) + weight*bendX;
+      const cy = mix(threadTop,y,u) + weight*bendY + (py-mix(14,36,u))*threadScale*(1-tension);
+      d += ' '+cx.toFixed(2)+' '+cy.toFixed(2);
+    }
+    thread.setAttribute('d',d+' '+x+' '+y);
+  }
   // Build ledges from real lines of type. Reserve text and links even when
   // the visitor changes font size, zooms, or wraps the publication title.
   function measure() {
@@ -119,6 +167,8 @@
     const x = (mobile ? photo.right-13 : photo.left-31)-width*.5;
     home = {x,y:mobile ? photo.top : profile.bottom,w:width};
     rack = {x:x-width*.5-(mobile ? 21 : 32),y:home.y};
+    threadScale = (mobile ? 19 : clamp(maxX*.0475,34,54))/54;
+    threadTop = rack.y - 40*threadScale - (mobile ? 5 : 0);
     const line = mobile ? profile.bottom : rack.y;
     const end = mobile ? (profile.left+profile.right)/2+88 : rack.x-46;
     for (const [j,key] of [FEATHER,FISH,PAD,LAP,0].entries()) {
@@ -167,6 +217,7 @@
   function reset() {
     if (drag && drag.el.hasPointerCapture(drag.id)) drag.el.releasePointerCapture(drag.id);
     drag = tool = action = journey = null;
+    trailing = null;
     expanded = false;
     goal = home;
     Object.assign(cat,home,{dir:1,lift:0});
@@ -179,7 +230,9 @@
     journey = null;
   }
   function goHome() {
-    tool = null;
+    if (tool?.type===YARN && !reduced.matches) {
+      tool.back ??= {x:tool.x,y:tool.y,angle:tool.angle,at:t};
+    } else tool = null;
     action = null;
     expanded = false;
     approach(home);
@@ -312,12 +365,23 @@
       }
     }
     if (target===undefined) target = goal.x-dir*(goal.w*.5-13);
-    Object.assign(tool,{fromX:tool.x,fromY:tool.y,toX:target,
-      toY:ty,angle:0,at:t,dir:target<goal.x ? 1 : -1});
+    Object.assign(tool,{fromX:tool.x,fromY:tool.y,fromAngle:tool.angle,back:null,hit:null,
+      toX:target,toY:ty,at:t,dir:target<goal.x ? 1 : -1});
     useUntil = t+5.6;
   }
   function updateToy() {
     if (!tool || drag) return;
+    if (tool.back) {
+      const from = tool.back;
+      const u = clamp((t-from.at)/.5,0,1);
+      const ease = u*u*(3-2*u);
+      tool.x = mix(from.x,rack.x,ease);
+      tool.y = mix(from.y,rack.y-16,ease);
+      const turns = round((from.angle+(rack.x-from.x)/16)/(2*PI));
+      tool.angle = mix(from.angle,turns*2*PI,ease);
+      if (u===1) tool = null;
+      return;
+    }
     const age = t-tool.at;
     const feather = tool.type===FEATHER;
     const u = reduced.matches ? 1 : min(1,age/.62);
@@ -328,7 +392,7 @@
       if (!reduced.matches) tool.y += 9*sin(6*age);
     } else {
       const rebound = max(0,age-.62);
-      tool.angle = (tool.x-tool.fromX)/16;
+      tool.angle = tool.fromAngle+(tool.x-tool.fromX)/16;
       if (!reduced.matches) tool.y -= abs(sin(rebound*11))*39*Math.exp(-rebound*4);
     }
     if (!tool.hit && u===1 && hypot(goal.x-cat.x,goal.y-cat.y)<3) {
@@ -337,7 +401,7 @@
       react(feather ? 'pounce' : 'bat');
       tone(feather ? 1200 : 210,feather ? 1600 : 424,.18);
     }
-    if (tool.hit && !feather && t-tool.hit<1.4) {
+    if (tool.hit && !feather) {
       const v = min(1,(t-tool.hit)/.52);
       tool.x = clamp(tool.toX-tool.dir*32*sin(PI*v),18,maxX-18);
       tool.y = tool.toY-32*4*v*(1-v);
@@ -351,7 +415,7 @@
     el.setPointerCapture(e.pointerId);
     drag = {id:e.pointerId,type,el,x:e.pageX,y:e.pageY,clientY:e.clientY,time:e.timeStamp,moved:false,vx:0};
     if (type) {
-      tool = {type,x:e.pageX,y:e.pageY,angle:0};
+      tool = {type,x:e.pageX,y:e.pageY,angle:tool?.type===type ? tool.angle : 0};
       action = null;
     } else {
       tool = null;
@@ -561,7 +625,7 @@
     }
     c.restore();
   }
-  function render() {
+  function render(dt=0) {
     const show = expanded && (!tool || !!drag && !drag.type);
     for (const [id,item] of Object.entries(items)) {
       const index = Number(id);
@@ -577,6 +641,7 @@
       const angle = active ? tool.angle : yarn && !reduced.matches ? .055*sin(t*2.5) : 0;
       art.toy(ctx,index,63,active ? 63 : yarn ? 78 : 70,active ? 121 : yarn ? 109 : 96,angle);
     }
+    drawThread(dt);
     if (sound.hidden!==(!AudioEngine || !show)) sound.hidden = !AudioEngine || !show;
     drawPet();
   }
@@ -595,7 +660,7 @@
       followEdge(dt);
       updateToy();
       cat.pose = move(dt) || pose();
-      render();
+      render(dt);
     }
     if (expanded || tool || drag || journey || cat.y-scrollY>-20 && cat.y-scrollY<innerHeight+cat.w+70) {
       tick = requestAnimationFrame(loop);
