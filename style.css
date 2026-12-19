@@ -68,7 +68,7 @@ header { padding: 17px 0; }
 .brand img { border-radius: 50%; transform: translateY(-2px); }
 nav { gap: clamp(21px, 2.5vw, 34px); font-size: .94rem; font-weight: 480; }
 nav a { padding-block: 9px; }
-nav a:hover, .contact a:hover, .school a:hover, .resources a:hover, footer a:hover {
+nav a:hover, .contact a:hover, .school a:hover, .resources a:hover, h3 a:hover, footer a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .25em;
@@ -126,17 +126,16 @@ h2 {
   gap: 19px;
   font-size: clamp(2rem, 2.75vw, 2.35rem);
   letter-spacing: -.035em;
-  margin-top: 23px;
+  margin: 23px 0 4px;
 }
 h2 span { font-size: .84rem; }
-h2 { margin-bottom: 6px; }
-#awards { padding-bottom: 30px; }
+#awards, #projects { padding-bottom: 21px; }
 .entry {
   display: grid;
   grid-template-columns: 17% 1fr auto;
   align-items: baseline;
   column-gap: 22px;
-  padding-block: 26px;
+  padding-block: 23px;
 }
 .entry + .entry { border-top: 1px solid var(--light-rule); }
 .entry .label { font-size: .78rem; letter-spacing: .07em; }
@@ -150,6 +149,8 @@ h3 {
 }
 .entry h3 + p { color: var(--copy); margin-top: 5px; text-wrap: pretty; }
 .entry h3 + .result { color: var(--accent); font-weight: 530; font-size: 1.05rem; }
+#publications h3 { font-size: clamp(1.26rem, 1.72vw, 1.46rem); line-height: 1.29; }
+strong { font-weight: 620; color: var(--ink); }
 .resources { gap: 22px; font-size: .935rem; font-weight: 480; color: var(--accent); }
 .resources a { display: inline-flex; align-items: center; gap: 3px; }
 footer {
@@ -184,7 +185,7 @@ footer .icon { width: 16px; }
   header { padding-block: 12px; }
   .brand { gap: 5px; font-size: 1.28rem; }
   .brand img { width: 28px; height: 28px; }
-  nav { font-size: .86rem; gap: 18px; }
+  nav { font-size: .85rem; gap: 13px; }
   nav a:first-child { display: none; }
   .intro { grid-template-columns: 1fr; gap: 0; padding: 26px 0 38px; }
   .bio { display: contents; }
@@ -198,7 +199,7 @@ footer .icon { width: 16px; }
   .contact a { gap: 7px; }
   h2 { margin-top: 21px; font-size: clamp(1.65rem, 6.8vw, 2rem); gap: 10px; }
   h2 span { font-size: .7rem; }
-  #awards { padding-bottom: 16px; }
+  #awards, #projects { padding-bottom: 16px; }
   .entry { grid-template-columns: 1fr; gap: 10px; padding-block: 21px; }
   .entry .label, .entry time { font-size: .72rem; }
   .entry h3 + p { font-size: .98rem; margin-top: 5px; }
@@ -206,11 +207,12 @@ footer .icon { width: 16px; }
   .resources a { padding-block: 5px; }
   footer { margin-top: 14px; padding-block: 20px; }
 }
-@media (max-width: 370px) {
+@media (max-width: 389px) {
   .wrap { width: calc(100% - 32px); }
   .contact { font-size: .82rem; gap: 4px 13px; }
-  .brand { font-size: 1.15rem; }
-  nav { gap: 13px; }
+  .brand { font-size: 1.08rem; }
+  .brand img { width: 24px; height: 24px; }
+  nav { gap: 11px; font-size: .8rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
