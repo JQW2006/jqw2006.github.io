@@ -2,7 +2,7 @@
 
 Personal homepage for Qiwei Jia, a computer science undergraduate at USTC.
 
-Open `index.html` in a browser to preview the site. It works offline without a build step. The HTML contains the profile, award, project, and publication. Typography and layout live in `style.css`. The optional theme toggle in `theme.js` saves a preference in the browser.
+Open `index.html` in a browser to preview the site. It works offline without a build step. The HTML contains the profile, experience, award, project, and publication. Typography and layout live in `style.css`. The optional theme toggle in `theme.js` saves a preference in the browser.
 
 ## Assets
 
