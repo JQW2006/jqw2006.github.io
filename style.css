@@ -139,7 +139,6 @@ h2 span { font-size: .84rem; }
 }
 .entry + .entry { border-top: 1px solid var(--light-rule); }
 .entry .label { font-size: .78rem; letter-spacing: .07em; }
-.entry time { font-size: .93rem; }
 h3 {
   font-size: clamp(1.38rem, 1.94vw, 1.57rem);
   font-weight: 540;
@@ -148,7 +147,7 @@ h3 {
   text-wrap: balance;
 }
 .entry h3 + p { color: var(--copy); margin-top: 5px; text-wrap: pretty; }
-.entry h3 + .result { color: var(--accent); font-weight: 530; font-size: 1.05rem; }
+.entry .result { color: var(--accent); font: 560 1.5rem/1.2 var(--serif); letter-spacing: -.02em; }
 #publications h3 { font-size: clamp(1.26rem, 1.72vw, 1.46rem); line-height: 1.29; }
 strong { font-weight: 620; color: var(--ink); }
 .resources { gap: 22px; font-size: .935rem; font-weight: 480; color: var(--accent); }
@@ -201,7 +200,8 @@ footer .icon { width: 16px; }
   h2 span { font-size: .7rem; }
   #awards, #projects { padding-bottom: 16px; }
   .entry { grid-template-columns: 1fr; gap: 10px; padding-block: 21px; }
-  .entry .label, .entry time { font-size: .72rem; }
+  .entry .label { font-size: .72rem; }
+  .entry .result { font-size: 1.25rem; }
   .entry h3 + p { font-size: .98rem; margin-top: 5px; }
   .resources { grid-column: 1; gap: 20px; font-size: .9rem; }
   .resources a { padding-block: 5px; }

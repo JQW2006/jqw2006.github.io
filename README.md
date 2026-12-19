@@ -10,4 +10,4 @@ Open `index.html` in a browser to preview the site. It works offline without a b
 - The [USTC emblem](https://sz.ustc.edu.cn/cn_mobile/wdxz_show/13.html) identifies the university affiliation.
 - Newsreader and DM Sans are bundled locally under the SIL Open Font License. The license files are in `assets/`.
 
-The repository root contains the complete static site. Publishing is disabled for this private draft.
+[View the website](https://jqw2006.github.io/). GitHub Pages serves the static files from the root of the main branch.
