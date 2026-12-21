@@ -97,7 +97,13 @@ h1 {
   line-height: 1.07;
   font-weight: 550;
   letter-spacing: -.047em;
-  margin: 0 0 .32em -.04em;
+  margin: 0 0 .15em -.04em;
+}
+.motto {
+  color: var(--muted);
+  font: italic 1rem/1.45 Georgia, 'Times New Roman', serif;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
 }
 .school { font-size: clamp(1.12rem, 1.6vw, 1.27rem); letter-spacing: -.013em; text-wrap: balance; }
 .school a { text-decoration: underline; text-underline-offset: .17em; text-decoration-color: var(--rule); }
@@ -177,8 +183,9 @@ footer .icon { width: 16px; }
   nav a:first-child { display: none; }
   .intro { grid-template-columns: 1fr; gap: 0; padding: 24px 0 31px; }
   .bio { display: contents; }
-  h1 { font-size: clamp(2.65rem, 10vw, 3.3rem); margin-bottom: 25px; }
-  .portrait { grid-row: 2; margin-bottom: 19px; aspect-ratio: 1.45; object-fit: cover; object-position: center 49%; }
+  h1 { font-size: clamp(2.65rem, 10vw, 3.3rem); }
+  .motto { font-size: .94rem; margin-bottom: clamp(68px, 18vw, 88px); }
+  .portrait { grid-row: 3; margin-bottom: 19px; aspect-ratio: 1.45; object-fit: cover; object-position: center 49%; }
   .school { font-size: 1.12rem; line-height: 1.45; }
   .interests { font-size: 1rem; margin-top: 7px; }
   .contact { gap: 4px 22px; margin-top: 13px; }
